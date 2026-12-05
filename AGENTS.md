@@ -15,7 +15,7 @@ This repository is a Foundry submodule outside both marketplace catalogs.
 | --- | --- |
 | `output-styles/hush.md` | The current writing voice; `hush-deprecated.md` beside it is the older one, still working |
 | `fragments/razor-hush.md` | The `CLAUDE.md` fragment |
-| `prompts/install.md`, `prompts/tune-for-opus5.md` | Messages a user pastes into Claude Code; the installer fetches the two files from this repository's `main` by raw URL |
+| `prompts/install.md` | Message a user pastes into Claude Code; fetches the two files from this repository's `main` by raw URL |
 | `docs/knowledge/` | The page about the older voice |
 | `assets/` | Banner and logo artwork for the README |
 

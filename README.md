@@ -17,10 +17,10 @@
     <a href="#what-the-difference-looks-like">See the difference</a> &nbsp;·&nbsp;
     <a href="#what-is-not-measured">What is not measured</a> &nbsp;·&nbsp;
     <a href="#the-style-was-rewritten">What changed</a> &nbsp;·&nbsp;
-    <a href="#tidy-up-the-rules-you-already-have">Fix your own rules</a>
+    <a href="#go-one-level-beyond-this">Full plugins</a>
 </p>
 
-> **TL;DR** — Ask Claude Code a small question. Back comes a wall of invented jargon. You still cannot tell what it did. Drop two text files in place. They ask Claude to answer in plain words. Claude will even do it for you. Nothing to install.
+> **TL;DR** — flint is the zero-install preview of [Foundry](https://github.com/V-Songbird/foundry)'s **[Hush](https://github.com/V-Songbird/hush)** and **[Razor](https://github.com/V-Songbird/razor)** plugins. Drop two plain text files in place to get plain-word answers and a seven-rung code reuse checklist. Claude will even set them up for you. Nothing to install. When you want hooks that trim noisy logs and block unapproved packages, move up to the plugins.
 
 ---
 
@@ -97,7 +97,7 @@ Claude Code reads a file that sets its voice. **[`output-styles/hush.md`](output
 
 Pick **Hush** from the list. That is it.
 
-Parts of the style, such as file cards, app links and widgets, are written for the Claude desktop app. In a plain terminal Claude has no such tools. The style then tells it to use links and plain sentences instead.
+File cards use the Claude desktop app's `SendUserFile` tool. In a plain terminal without it, the style tells Claude to write a link instead.
 
 ### 2. Make it write less code
 
@@ -109,11 +109,11 @@ That file stays with the project. Anyone who works on it gets the same rules.
 
 ## The style was rewritten
 
-Installed flint before? The style file changed. The first one, 148 lines, is still here and still works. [The older Hush voice](docs/knowledge/deprecated-style.md) says how to keep it. The 58-line one that came next is not kept. Its last version is in the history: [`hush.md` at `2503a06`](https://github.com/V-Songbird/flint/blob/2503a06/output-styles/hush.md). The 88-line one that followed is not kept either: [`hush.md` at `a38be16`](https://github.com/V-Songbird/flint/blob/a38be16/output-styles/hush.md). Nor is the 234-line one after it: [`hush.md` at `5e86488`](https://github.com/V-Songbird/flint/blob/5e86488/output-styles/hush.md). Nor is the 129-line one that asked for silence while working: [`hush.md` at `20822f7`](https://github.com/V-Songbird/flint/blob/20822f7/output-styles/hush.md). Nor is the 115-line one from hush 2.7.0: [`hush.md` at `919b15a`](https://github.com/V-Songbird/flint/blob/919b15a/output-styles/hush.md). Nor is the 81-line one from hush 2.8.0: [`hush.md` at `2cbc7ab`](https://github.com/V-Songbird/flint/blob/2cbc7ab/output-styles/hush.md).
+Installed flint before? The style file changed. The first one, 148 lines, is still here and still works. [The older Hush voice](docs/knowledge/deprecated-style.md) says how to keep it. The 58-line one that came next is not kept. Its last version is in the history: [`hush.md` at `2503a06`](https://github.com/V-Songbird/flint/blob/2503a06/output-styles/hush.md). The 88-line one that followed is not kept either: [`hush.md` at `a38be16`](https://github.com/V-Songbird/flint/blob/a38be16/output-styles/hush.md). Nor is the 234-line one after it: [`hush.md` at `5e86488`](https://github.com/V-Songbird/flint/blob/5e86488/output-styles/hush.md). Nor is the 129-line one that asked for silence while working: [`hush.md` at `20822f7`](https://github.com/V-Songbird/flint/blob/20822f7/output-styles/hush.md). Nor is the 115-line one from hush 2.7.0: [`hush.md` at `919b15a`](https://github.com/V-Songbird/flint/blob/919b15a/output-styles/hush.md). Nor is the 81-line one from hush 2.8.0: [`hush.md` at `2cbc7ab`](https://github.com/V-Songbird/flint/blob/2cbc7ab/output-styles/hush.md). Nor is the 75-line one from hush 2.9.0: [`hush.md` at `0b955e4`](https://github.com/V-Songbird/flint/blob/0b955e4/output-styles/hush.md).
 
 The old style was written for an older model. It repeated itself to make rules stick. It runs to 148 lines. It ends in a fifteen-step check.
 
-The current one is 75 lines. It is a copy of the voice in hush 2.9.0, at commit `378b1cc`. It no longer holds the forms only the Claude desktop app draws. The hush plugin sends those from a hook, and a text file has none.
+The current one is 75 lines. It is a copy of the voice in hush 2.12.0, at commit `c015053`. It no longer holds the forms only the Claude desktop app draws. The hush plugin sends those from a hook, and a text file has none.
 
 Three things it now asks for. The old one asked for none of them. Link every file you name, so you can click it. Say what you did not check. End on one exact step you can take now.
 
@@ -125,30 +125,24 @@ The current style is not measured. flint makes no claim about how much shorter o
 
 Text files cannot reach into build and test output. Long command output still goes through untrimmed.
 
-## Tidy up the rules you already have
-
-**[`prompts/tune-for-opus5.md`](prompts/tune-for-opus5.md)** is not a file to install. It is a message you paste into a Claude Code chat. Any project will do.
-
-It finds every instruction file the project loads. It grades each rule on one thing. Can Claude tell when to act on it? Then it rewrites the weak ones. It also checks every path and command a rule names. It flags lines written for older models: asking Claude to think harder, or to write out its reasoning. It flags three kinds of line Anthropic's Opus 5.5 system card warns about: orders never to ask, refuse or stop, rules about what goes in Claude's thinking, and trust handed to text from tool output. If no rule says when to keep going and when to stop and ask, it proposes one. You see each change before it lands. It hands you the git command that undoes the lot.
-
-Nothing to install for this either. Claude does it all with the tools it has.
-
 ## Go one level beyond this
 
-flint is text. It cannot watch what Claude does. It cannot step in mid-task. Plugins can.
+flint is the zero-install starting point. It is plain text, so it cannot watch tool calls, trim command output or step in mid-task. Plugins can.
 
-These two are the full versions of these ideas. Add the collection once:
+**[Hush](https://github.com/V-Songbird/hush)** and **[Razor](https://github.com/V-Songbird/razor)** are the full plugins behind these two files, shipped through the **[Foundry](https://github.com/V-Songbird/foundry)** marketplace. Add Foundry once, then install whichever you want:
 
 ```
 /plugin marketplace add V-Songbird/foundry
+/plugin install hush@foundry
+/plugin install razor@foundry
 ```
 
-Then install whichever you want.
-
-| Plugin | What it adds beyond the text |
+| Plugin | What it adds beyond flint's text |
 |---|---|
-| **[hush](https://github.com/V-Songbird/hush)** | Trims long command output before it fills the session. This is the part a text file cannot do. The style here comes from it. |
-| **[razor](https://github.com/V-Songbird/razor)** | Stops the moment a package gets added. Asks once, with your existing packages in the message. Counts what a session added. |
+| **[Hush](https://github.com/V-Songbird/hush)** | Folds progress chatter in the Claude desktop app, trims noisy logs and passing test output without losing errors, and lets you tune the message shape with `/hush:config`. The style here comes from it. |
+| **[Razor](https://github.com/V-Songbird/razor)** | Catches installs, undeclared imports, manifest edits across six ecosystems, and file bursts before they land, plus `/razor:unused` and a scope-drift reminder. Also runs on Codex and Antigravity. |
+
+[Foundry](https://github.com/V-Songbird/foundry) lists the whole plugin family.
 
 ## Why "flint"
 
@@ -158,4 +152,4 @@ Flint is the stone you strike for a fire. These files are what you strike for a 
 
 MIT. See [LICENSE](LICENSE).
 
-The style and the rules come from hush and razor. Both are MIT. Both are by the same author. The style is copied here from hush 2.7.0, commit `d0a4dd5`, unchanged except for four parts. All four only work inside a plugin: the `force-for-plugin` setting, the paragraph about `[hush ...]` lines, the paragraph about the `/hush:config` command and its "hush settings" reminder, and the two sentences that say a setting can move or remove the "Next:" line. The rules are adapted to work without either plugin.
+The style and the rules come from hush and razor. Both are MIT. Both are by the same author. The style is copied here from hush 2.12.0, at commit `c015053`, unchanged except for four parts. All four only work inside a plugin: the `force-for-plugin` setting, the paragraph about `[hush ...]` lines, the paragraph about the `/hush:config` command and its "hush settings" reminder, and the two sentences that say a setting can move or remove the "Next:" line. The rules are adapted to work without either plugin.
