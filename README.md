@@ -1,3 +1,13 @@
+> [!IMPORTANT]
+> **Archived — Superseded by [Foundry 2.0](https://github.com/V-Songbird/foundry).** `flint` (the zero-install Foundry 1.x companion to `razor` and `hush`) has been retired alongside the compilation of Foundry 1.x into a single zero-dependency 3-host plugin (`foundry@2.0.0`). The Foundry 1.x marketplace snapshot is preserved at tag [`archive/marketplace-v1`](https://github.com/V-Songbird/foundry/tree/archive/marketplace-v1), and Claude Desktop UI mod tooling now lives in standalone **[Mod Kit](https://github.com/V-Songbird/mod-kit)**.
+>
+> **Upgrade from Foundry 1.x (Claude Code):**
+> ```shell
+> claude plugin uninstall <name>@foundry
+> claude plugin marketplace update foundry
+> claude plugin install foundry@foundry
+> ```
+
 <div align="center">
   <img src="assets/banner-light.png#gh-light-mode-only" alt="flint" width="900" />
   <img src="assets/banner-dark.png#gh-dark-mode-only" alt="flint" width="900" />
