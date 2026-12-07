@@ -1,10 +1,8 @@
 <div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/banner-dark.png" />
-    <img src="assets/banner-light.png" alt="flint" width="900" />
-  </picture>
+  <img src="assets/banner-light.png#gh-light-mode-only" alt="flint" width="900" />
+  <img src="assets/banner-dark.png#gh-dark-mode-only" alt="flint" width="900" />
   <h1>flint</h1>
-  <p><strong>Make Claude Code answer in plain words you can actually read.</strong></p>
+  <p><strong>Two drop-in plain-text files that make Claude Code write clearer replies and less bloat.</strong></p>
 </div>
 
 <p align="center">
