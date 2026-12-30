@@ -1,12 +1,5 @@
 > [!IMPORTANT]
-> **Archived — Superseded by [Foundry 2.0](https://github.com/V-Songbird/foundry).** `flint` (the zero-install Foundry 1.x companion to `razor` and `hush`) has been retired alongside the compilation of Foundry 1.x into a single zero-dependency 3-host plugin (`foundry@2.0.0`). The Foundry 1.x marketplace snapshot is preserved at tag [`archive/marketplace-v1`](https://github.com/V-Songbird/foundry/tree/archive/marketplace-v1), and Claude Desktop UI mod tooling now lives in standalone **[Mod Kit](https://github.com/V-Songbird/mod-kit)**.
->
-> **Upgrade from Foundry 1.x (Claude Code):**
-> ```shell
-> claude plugin uninstall <name>@foundry
-> claude plugin marketplace update foundry
-> claude plugin install foundry@foundry
-> ```
+> **flint is retired.** It gets no updates, fixes or support, and this repository is read-only. The two text files still work on their own: there is nothing to install. [Hush](https://github.com/V-Songbird/hush) and [Razor](https://github.com/V-Songbird/razor), the plugins they come from, are retired too.
 
 <div align="center">
   <img src="assets/banner-light.png#gh-light-mode-only" alt="flint" width="900" />
@@ -28,7 +21,7 @@
     <a href="#go-one-level-beyond-this">Full plugins</a>
 </p>
 
-> **TL;DR** — flint is the zero-install preview of [Foundry](https://github.com/V-Songbird/foundry)'s **[Hush](https://github.com/V-Songbird/hush)** and **[Razor](https://github.com/V-Songbird/razor)** plugins. Drop two plain text files in place to get plain-word answers and a seven-rung code reuse checklist. Claude will even set them up for you. Nothing to install. When you want hooks that trim noisy logs and block unapproved packages, move up to the plugins.
+> **TL;DR** — flint is the zero-install preview of the **[Hush](https://github.com/V-Songbird/hush)** and **[Razor](https://github.com/V-Songbird/razor)** plugins. Drop two plain text files in place to get plain-word answers and a seven-rung code reuse checklist. Claude will even set them up for you. Nothing to install. When you want hooks that trim noisy logs and block unapproved packages, move up to the plugins.
 
 ---
 
@@ -137,20 +130,12 @@ Text files cannot reach into build and test output. Long command output still go
 
 flint is the zero-install starting point. It is plain text, so it cannot watch tool calls, trim command output or step in mid-task. Plugins can.
 
-**[Hush](https://github.com/V-Songbird/hush)** and **[Razor](https://github.com/V-Songbird/razor)** are the full plugins behind these two files, shipped through the **[Foundry](https://github.com/V-Songbird/foundry)** marketplace. Add Foundry once, then install whichever you want:
-
-```
-/plugin marketplace add V-Songbird/foundry
-/plugin install hush@foundry
-/plugin install razor@foundry
-```
+**[Hush](https://github.com/V-Songbird/hush)** and **[Razor](https://github.com/V-Songbird/razor)** are the full plugins behind these two files. Both are retired. Each README says how to run the last version from a copy.
 
 | Plugin | What it adds beyond flint's text |
 |---|---|
 | **[Hush](https://github.com/V-Songbird/hush)** | Folds progress chatter in the Claude desktop app, trims noisy logs and passing test output without losing errors, and lets you tune the message shape with `/hush:config`. The style here comes from it. |
 | **[Razor](https://github.com/V-Songbird/razor)** | Catches installs, undeclared imports, manifest edits across six ecosystems, and file bursts before they land, plus `/razor:unused` and a scope-drift reminder. Also runs on Codex and Antigravity. |
-
-[Foundry](https://github.com/V-Songbird/foundry) lists the whole plugin family.
 
 ## Why "flint"
 
